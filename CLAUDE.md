@@ -22,6 +22,9 @@ circuit-maker/
 ├── validate/            # 共通バリデーションモジュール
 │   ├── validate.py
 │   └── README.md
+├── visualize/           # 可視化スクリプト
+│   ├── visualize.py
+│   └── README.md
 └── <algorithm_name>/    # アルゴリズムごとにディレクトリを作成
     ├── outputs/
     │   └── YYYYMMDD_HHMMSS/   # 実行ごとのサブディレクトリ
@@ -33,14 +36,19 @@ circuit-maker/
 
 アルゴリズムのパラメータ調整・微修正は同じディレクトリ内で行う（新ディレクトリ不要）。
 
+## セットアップ
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install numpy pandas scipy matplotlib
+```
+
 ## 前処理
 
 各アルゴリズムの実装前に一度だけ実行する。詳細は `preprocess/README.md` を参照。
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install numpy pandas scipy
 python preprocess/preprocess.py
 ```
 
