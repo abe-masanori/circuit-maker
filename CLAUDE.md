@@ -7,6 +7,7 @@
 - `train_data_spec.md` : 学習データ（train_data/）の仕様
 - `preprocess_spec.md` : 共通前処理の仕様
 - `circuit_characteristic.md` : 生成するサーキットが満たすべき条件
+- `output_rules.md` : 生成データの出力ルール・フォーマット
 - `algorithm_candidates.md` : 学習・生成アルゴリズムの候補一覧
 
 ## ディレクトリ構成
@@ -18,10 +19,16 @@ circuit-maker/
 ├── preprocess/          # 共通前処理スクリプト
 │   ├── preprocess.py
 │   └── README.md
+├── validate/            # 共通バリデーションモジュール
+│   ├── validate.py
+│   └── README.md
 └── <algorithm_name>/    # アルゴリズムごとにディレクトリを作成
+    ├── outputs/
+    │   └── YYYYMMDD_HHMMSS/   # 実行ごとのサブディレクトリ
+    │       ├── generated_NNN.tsv
+    │       └── index.tsv
     ├── （実装コード）
-    ├── （生成データ）
-    └── README.md        # 使い方
+    └── README.md
 ```
 
 アルゴリズムのパラメータ調整・微修正は同じディレクトリ内で行う（新ディレクトリ不要）。
