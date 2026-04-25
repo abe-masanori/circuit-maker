@@ -1,0 +1,47 @@
+# circuit-maker
+
+既存のレーシングサーキット（鈴鹿・スパなど）のレイアウトを学習し、新しいサーキットレイアウトを生成するプログラムを開発するプロジェクト。
+
+## ドキュメント
+
+- `train_data_spec.md` : 学習データ（train_data/）の仕様
+- `preprocess_spec.md` : 共通前処理の仕様
+- `circuit_characteristic.md` : 生成するサーキットが満たすべき条件
+- `algorithm_candidates.md` : 学習・生成アルゴリズムの候補一覧
+
+## ディレクトリ構成
+
+```
+circuit-maker/
+├── train_data/          # 学習データ（40サーキット、生データ）
+├── train_data_prep/     # 前処理済みデータ（preprocess/ で生成）
+├── preprocess/          # 共通前処理スクリプト
+│   ├── preprocess.py
+│   └── README.md
+└── <algorithm_name>/    # アルゴリズムごとにディレクトリを作成
+    ├── （実装コード）
+    ├── （生成データ）
+    └── README.md        # 使い方
+```
+
+アルゴリズムのパラメータ調整・微修正は同じディレクトリ内で行う（新ディレクトリ不要）。
+
+## 前処理
+
+各アルゴリズムの実装前に一度だけ実行する。詳細は `preprocess/README.md` を参照。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install numpy pandas scipy
+python preprocess/preprocess.py
+```
+
+出力は `train_data_prep/` に保存される。各アルゴリズムはこのディレクトリのデータを読み込んで使用する。
+
+## 開発環境
+
+- OS: Linux
+- Python: 3.12（システムインストール済み）
+- 依存ライブラリ: venv で仮想環境を作成し pip でインストール
+  - ライブラリのインストールコマンドは提示するが、実行は人手で行う

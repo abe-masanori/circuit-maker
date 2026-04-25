@@ -1,0 +1,20 @@
+# 仮想環境
+.venv/
+
+# 前処理済みデータ（preprocess/preprocess.py で再生成可能）
+train_data_prep/
+
+# Python キャッシュ
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
