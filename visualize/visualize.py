@@ -76,7 +76,7 @@ def _draw_map(ax: plt.Axes, x: np.ndarray, z: np.ndarray, curvature: np.ndarray)
     )
 
     # 軸設定
-    margin = max(x.ptp(), z.ptp()) * 0.08
+    margin = max(x.max() - x.min(), z.max() - z.min()) * 0.08
     ax.set_xlim(x.min() - margin, x.max() + margin)
     ax.set_ylim(z.min() - margin, z.max() + margin)
     ax.set_aspect("equal")

@@ -33,6 +33,7 @@ SPEC = {
     "straight_max_m":          1500.0,
     "closure_tol_m":           2.0,
     "max_intersections":       1,
+    "min_aspect_ratio":        1.3,
     "max_aspect_ratio":        4.0,
     "rotation_area_ratio_min": 0.10,   # 符号付き面積 / バウンディングボックス面積
 }
@@ -261,6 +262,8 @@ def validate(
         issues.append(f"閉ループ誤差 {closure_dist}m ≥ {S['closure_tol_m']}m")
     if n_intersect > S["max_intersections"]:
         issues.append(f"自己交差 {n_intersect}箇所（許容: {S['max_intersections']}箇所以内）")
+    if aspect_ratio < S["min_aspect_ratio"]:
+        issues.append(f"アスペクト比 {aspect_ratio:.2f} < {S['min_aspect_ratio']:.1f}")
     if aspect_ratio > S["max_aspect_ratio"]:
         issues.append(f"アスペクト比 {aspect_ratio:.2f} > {S['max_aspect_ratio']:.1f}")
     if not rot_ok:

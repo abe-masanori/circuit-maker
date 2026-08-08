@@ -54,6 +54,18 @@ python preprocess/preprocess.py
 
 出力は `train_data_prep/` に保存される。各アルゴリズムはこのディレクトリのデータを読み込んで使用する。
 
+## 生成・可視化
+
+各アルゴリズムでサーキットを生成したあと、可視化スクリプトで PNG を確認する。
+
+```bash
+# 例: curvature_profile の最新実行結果を可視化
+python visualize/visualize.py curvature_profile/outputs/YYYYMMDD_HHMMSS/
+```
+
+可視化スクリプトは TSV ファイルと同じディレクトリに `generated_NNN.png` を出力する。  
+詳細は `visualize/README.md` を参照。
+
 ## 開発環境
 
 - OS: Linux
